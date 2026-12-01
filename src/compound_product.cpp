@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <iterator>
 #include <ranges>
 #include <stdexcept>
 #include <variant>
@@ -152,15 +153,19 @@ namespace wincalc
             throw std::runtime_error(
               "Compound product: all properties must be given at the same wavelengths.");
         }
-        auto rows{std::views::iota(size_t{0}, Tf.size())
-                  | std::views::transform([&](const size_t index) {
-                        return OpticsParser::WLData{
-                          Tf[index].x(),
-                          OpticsParser::MeasurementComponent{.tf = Tf[index].value(),
-                                                             .tb = Tb[index].value(),
-                                                             .rf = Rf[index].value(),
-                                                             .rb = Rb[index].value()}};
-                    })};
-        return {rows.begin(), rows.end()};
+        std::vector<OpticsParser::WLData> rows;
+        rows.reserve(Tf.size());
+        std::ranges::transform(std::views::iota(size_t{0}, Tf.size()),
+                               std::back_inserter(rows),
+                               [&](const size_t index) {
+                                   return OpticsParser::WLData{
+                                     Tf[index].x(),
+                                     OpticsParser::MeasurementComponent{
+                                       .tf = Tf[index].value(),
+                                       .tb = Tb[index].value(),
+                                       .rf = Rf[index].value(),
+                                       .rb = Rb[index].value()}};
+                               });
+        return rows;
     }
 }   // namespace wincalc
