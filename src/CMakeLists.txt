@@ -17,6 +17,8 @@ add_library( ${LIB_NAME}
 		product_data.cpp
 		convert_optics_parser.h
 		convert_optics_parser.cpp
+		compound_product.h
+		compound_product.cpp
 		util.h
 		util.cpp
 		cma.h
