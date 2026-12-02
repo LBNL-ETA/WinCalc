@@ -19,6 +19,8 @@ add_library( ${LIB_NAME}
 		convert_optics_parser.cpp
 		compound_product.h
 		compound_product.cpp
+		compound_product_warnings.h
+		compound_product_warnings.cpp
 		util.h
 		util.cpp
 		cma.h
