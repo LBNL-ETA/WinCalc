@@ -52,5 +52,53 @@
                 "CMAKE_BUILD_TYPE": "Release"
             }
         }
+    ],
+    "buildPresets": [
+        {
+            "name": "default-debug",
+            "configurePreset": "default-debug",
+            "configuration": "Debug"
+        },
+        {
+            "name": "default-release",
+            "configurePreset": "default-release",
+            "configuration": "Release"
+        },
+        {
+            "name": "local-debug",
+            "configurePreset": "local-debug",
+            "configuration": "Debug"
+        },
+        {
+            "name": "local-release",
+            "configurePreset": "local-release",
+            "configuration": "Release"
+        }
+    ],
+    "testPresets": [
+        {
+            "name": "default-debug",
+            "configurePreset": "default-debug",
+            "configuration": "Debug",
+            "output": { "outputOnFailure": true }
+        },
+        {
+            "name": "default-release",
+            "configurePreset": "default-release",
+            "configuration": "Release",
+            "output": { "outputOnFailure": true }
+        },
+        {
+            "name": "local-debug",
+            "configurePreset": "local-debug",
+            "configuration": "Debug",
+            "output": { "outputOnFailure": true }
+        },
+        {
+            "name": "local-release",
+            "configurePreset": "local-release",
+            "configuration": "Release",
+            "output": { "outputOnFailure": true }
+        }
     ]
 }
